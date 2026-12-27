@@ -4,39 +4,41 @@
 
 ## 確かめた事実
 
+書籍の記述の内容は、2026-12-27 に省いた。場所（題と頁）、一致したか、どう直したかだけを残している。
+
 | スライドの題 | 事実 | 出典（URL か書籍ページ） | 確かめ方 | 結果 |
 | --- | --- | --- | --- | --- |
-| 逐次更新の間は、新旧の版が同時に動く | 逐次更新（rolling upgrade）は数ノードずつ配る。新旧のコードとデータが共存する | DDIA 2e p.155〜156 | 書籍本文で確認 | 一致 |
-| 同上 | 「データはコードより長生きする」。5 年前の値が元の形式で残る | DDIA 2e 5.2.1.1 節 p.172 | 書籍本文で確認 | 一致（引用 14 字。Part 内の引用はこの 1 か所） |
+| 逐次更新の間は、新旧の版が同時に動く | （書籍の記述） | DDIA 2e p.155〜156 | 書籍本文で確認 | 一致 |
+| 同上 | （書籍の記述） | DDIA 2e 5.2.1.1 節 p.172 | 書籍本文で確認 | 一致（引用 14 字。Part 内の引用はこの 1 か所） |
 | 同上 | 「Part 2 で用語を出した」という発表者ノートの一文 | — | ほかの Part の原稿が無く確かめられない | 載せるのをやめた |
-| 後方互換と前方互換：向きが更新の順序を決める | 後方＝新しいコードが古いデータを読める、前方＝その逆 | DDIA 2e p.156 | 書籍本文で確認 | 一致 |
+| 後方互換と前方互換：向きが更新の順序を決める | （書籍の記述） | DDIA 2e p.156 | 書籍本文で確認 | 一致 |
 | 同上 | BACKWARD は消費者を先、FORWARD は生産者を先、FULL は独立に更新できる | https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html （Confluent Platform 8.4） | 本文確認 | 一致 |
-| 同上 | サーバーが先・クライアントが後と仮定でき、リクエストに後方互換、レスポンスに前方互換だけが要る。組織をまたぐと更新を強制できない | DDIA 2e 5.2.2.4 節 p.179〜180 | 書籍本文で確認 | 一致 |
-| 同上 | 古いコードが未知のフィールドを落とすと値が消える | DDIA 2e p.156〜157（図 5-1） | 書籍本文で確認 | 一致 |
+| 同上 | （書籍の記述） | DDIA 2e 5.2.2.4 節 p.179〜180 | 書籍本文で確認 | 一致 |
+| 同上 | （書籍の記述） | DDIA 2e p.156〜157（図 5-1） | 書籍本文で確認 | 一致 |
 | 形式ごとに、新旧を対応づける規則が違う | Avro：フィールドは名前で対応。読み手に無いフィールドは無視、書き手に無いフィールドは読み手の既定値、無ければエラー | https://avro.apache.org/docs/1.12.0/specification/ （Schema Resolution） | 本文確認 | 一致 |
 | 同上 | Avro の版 | 文書サイトの仕様は 1.12.0 が最新（1.12.1・1.12.2 の仕様ページは 404）。GitHub のリリースとダウンロードページは 1.12.2（2026-08-23） | 本文確認、GitHub API | 修正した（ノート 03 は「1.12.0 が最新か未確認」。スライドは「Avro 仕様 1.12.0」と書き、1.12.2 のリリースは載せていない） |
 | 同上 | Protobuf：番号で対応。変更を Wire-unsafe／Wire-safe／Wire-compatible に分ける。未知のフィールドを保持する | https://protobuf.dev/programming-guides/proto3/ （Updating A Message Type、Unknown Fields） | 本文確認 | 一致 |
-| 同上 | Protobuf：書き手に無いフィールドは型の既定値（空文字列、0）で埋まる。名前は変えられるが番号は変えられない | DDIA 2e 5.1.3.1 節 p.164〜165 | 書籍本文で確認 | 一致 |
+| 同上 | （書籍の記述） | DDIA 2e 5.1.3.1 節 p.164〜165 | 書籍本文で確認 | 一致 |
 | 同上 | JSON Schema Draft 2020-12 の本文に、版の間の互換の規則が無い | https://json-schema.org/draft/2020-12/json-schema-core | 本文確認（「compatib」7 件はどれも別の文脈） | 一致 |
 | 同上 | Confluent の文書も「JSON Schema does not explicitly define compatibility rules」と書く | Confluent Platform 8.4 文書（上と同じページ） | 本文確認 | 一致 |
-| 同上 | additionalProperties を省略すると空のスキーマと同じ（未知のプロパティを通す） | JSON Schema Core §10.3.2.3、DDIA 2e p.160 | 本文確認、書籍本文で確認 | 一致 |
+| 同上 | （書籍の記述） | JSON Schema Core §10.3.2.3、DDIA 2e p.160 | 書籍本文で確認 | 一致 |
 | 同上 | JSON Schema の「書き手が書いていないフィールド」は required で決まる | Validation の仕様は開いていない | — | 載せるのをやめた（セルは「スキーマの書き方しだい」にした） |
-| 同上 | 同時に使うスキーマ形式の数は最小限に | DDIA 2e 5.1.5 節 p.171 | 書籍本文で確認 | 一致 |
-| 両方向に安全な変更は、既定値つきの追加と削除 | Avro：既定値なしの追加は後方互換を、既定値なしの削除は前方互換を壊す。改名は別名で後方互換だが前方互換でない | DDIA 2e 5.1.4.2 節 p.168〜169 | 書籍本文で確認 | 一致 |
+| 同上 | （書籍の記述） | DDIA 2e 5.1.5 節 p.171 | 書籍本文で確認 | 一致 |
+| 両方向に安全な変更は、既定値つきの追加と削除 | （書籍の記述） | DDIA 2e 5.1.4.2 節 p.168〜169 | 書籍本文で確認 | 一致 |
 | 同上 | Avro の別名の利用は実装の任意（may optionally）。昇格は int→long/float/double など | Avro 仕様 1.12.0（Aliases、Schema Resolution） | 本文確認 | 一致 |
 | 同上 | Avro・Protobuf とも、既定値つきフィールドの追加・削除は完全に互換 | Confluent Platform 8.4 文書 | 本文確認 | 一致 |
 | 同上 | Protobuf：追加・削除は Wire-safe。削除した番号は「must reserve」。再利用は解析エラー、PII の漏えい、破損につながる | protobuf.dev proto3（Deleting Fields、Consequences of Reusing Field Numbers） | 本文確認 | 一致 |
-| 同上 | Protobuf：型の変更は値が切り捨てられることがある | protobuf.dev（Wire-compatible）、DDIA 2e p.165 | 本文確認、書籍本文で確認 | 一致 |
+| 同上 | （書籍の記述） | protobuf.dev（Wire-compatible）、DDIA 2e p.165 | 書籍本文で確認 | 一致 |
 | 同上 | Protobuf：JSON（ProtoJSON）では安全な変更の範囲が違う | protobuf.dev proto3（Updating A Message Type の Note） | 本文確認 | 修正した（下書きの「JSON にすると安全でない」は原典より強い。「規則が変わる」にした） |
 | 同上 | 「名前と型の変更はどの形式でも片方向にしか安全でない」 | — | Protobuf のバイナリでは改名は両方向に安全 | 修正した（リードを「形式と向きで変わる」にした） |
 | 互換性モードは、向きと比べる範囲の 2 軸で選ぶ | 7 つのモード。非 TRANSITIVE は最新の版とだけ、TRANSITIVE は登録済みのすべての版と比べる | Confluent Platform 8.4 文書、https://docs.redpanda.com/current/manage/schema-reg/schema-reg-api/ （26.2） | 本文確認 | 一致 |
-| 同上 | ブローカーと並べてスキーマレジストリを置き、互換性を検査するのが一般的 | DDIA 2e 5.2.4.1 節 p.184、5.1.4.3 節 p.169 | 書籍本文で確認 | 一致 |
+| 同上 | （書籍の記述） | DDIA 2e 5.2.4.1 節 p.184、5.1.4.3 節 p.169 | 書籍本文で確認 | 一致 |
 | 既定は直前の版とだけ比べ、古いデータは守らない | Confluent の既定は BACKWARD（非推移）。Protobuf には BACKWARD_TRANSITIVE を勧める。全版を読むなら BACKWARD_TRANSITIVE | Confluent Platform 8.4 文書 | 本文確認 | 一致 |
 | 同上 | Redpanda の既定は BACKWARD。文書の版は 26.2（タグ v26.2.7） | Redpanda 26.2 文書 Schema Registry API | 本文確認 | 一致 |
 | 同上 | Apicurio：全体の規則が無ければ何も適用しない。AsyncAPI・GraphQL は互換性の規則が None | https://www.apicur.io/registry/docs/apicurio-registry/3.3.x/getting-started/assembly-intro-to-registry-rules.html 、同 assembly-rule-reference.html | 本文確認 | 修正した（ノート 03 は 3.0.x／3.2.x。文書の最新の系列は 3.3.x で、同じ記述を 3.3.x で確かめて版を直した） |
 | 同上 | v1→v2→v3 の例（既定値つきで足し、次に既定値を外す） | Avro の規則からの帰結。事例としての出典は無い | — | 発表者ノートに例として書き、結果は題材 B で測ると明記 |
-| 契約の強制は、書き手側と CI に置く | ブローカーは通常データモデルを強制しない | DDIA 2e p.184 | 書籍本文で確認 | 一致 |
-| 同上 | スキーマのデータベースがあれば、デプロイ前に互換性を検査できる | DDIA 2e 5.1.5 節 p.171 | 書籍本文で確認 | 一致 |
+| 契約の強制は、書き手側と CI に置く | （書籍の記述） | DDIA 2e p.184 | 書籍本文で確認 | 一致 |
+| 同上 | （書籍の記述） | DDIA 2e 5.1.5 節 p.171 | 書籍本文で確認 | 一致 |
 | 同上 | Redpanda のサーバー側スキーマ ID 検証は企業版のライセンスが要る。ID が登録済みかだけを見て、ペイロードは検査しない | https://docs.redpanda.com/current/manage/schema-reg/schema-id-validation/ 、https://docs.redpanda.com/current/get-started/licensing/overview/ | 本文確認 | 一致 |
 | 同上 | Confluent 互換のシリアライザは既定で自動登録。共有・本番では事前登録と auto.register.schemas=false を勧める | Redpanda 26.2 文書 Schema Registry API | 本文確認 | 一致 |
 | 同上（ノート） | Confluent のスキーマ規則は Enterprise と Confluent Cloud に限る | https://docs.confluent.io/platform/current/schema-registry/fundamentals/data-contracts.html | 本文確認 | 一致 |
@@ -45,8 +47,8 @@
 | 同上 | OpenAPI・AsyncAPI は API の版の間の互換規則を定めない | 両仕様の本文を「compatib」「breaking」で検索。仕様自体の版の互換の記述だけだった | 本文確認（無いことの確認） | 一致 |
 | 同上 | CloudEvents 1.0.2（2022-02-06）。必須は id・source・specversion・type。data の型は制限しない | https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md 、GitHub API | 本文確認 | 一致 |
 | 同上 | 版づけは生産者に任せる。非互換の変更では type を変え、新旧の両方をしばらく出す（非規範） | CloudEvents Primer（main、1.0.3-wip）「Versioning of CloudEvents」 | 本文確認 | 一致 |
-| 同上 | 厳格なコントラクトは名前・型・順序まで一致を求め、もろさの原因になる。コンシューマー駆動コントラクトは受け手が必要な項目をまとめ、出し手がビルド時に検証する | 『ハードパーツ』13.1 節 p.367、13.1.2.2 節 p.374 | 書籍本文で確認 | 一致 |
-| データ契約は、スキーマに品質と条件を足した合意 | 提供者と消費者が、どのデータを何の目的で使うかを正式に合意すること。技術面と業務面。互換性・SLA・品質・版。テストのひな形として破壊的な変更を見つける | 『大規模データ管理 第2版』8.1.5 節 p.229〜231 | 書籍本文で確認 | 一致 |
+| 同上 | （書籍の記述） | 『ハードパーツ』13.1 節 p.367、13.1.2.2 節 p.374 | 書籍本文で確認 | 一致 |
+| データ契約は、スキーマに品質と条件を足した合意 | （書籍の記述） | 『大規模データ管理 第2版』8.1.5 節 p.229〜231 | 書籍本文で確認 | 一致 |
 | 同上 | 「A schema is only one element of a data contract」 | Confluent Platform 文書 Data Contracts | 本文確認 | 一致 |
 | 同上 | ODCS v3.2.0（2026-09-08）。YAML。Bitol は LF AI & Data の Graduated | https://github.com/bitol-io/open-data-contract-standard （README、GitHub API）、https://bitol.io/ | 本文確認 | 一致 |
 | 同上 | Radar：ODCS は Adopt（2026-11-04 公開）。Data Contract CLI は Trial（2025-11。現行の号には非掲載） | https://www.thoughtworks.com/en-us/radar/languages-and-frameworks/open-data-contract-standard-odcs 、…/radar/tools/data-contract-cli | 本文確認 | 一致 |

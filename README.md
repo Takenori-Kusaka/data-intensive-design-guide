@@ -10,6 +10,10 @@
 - 設計レビューの一覧表（xlsx、161 行）：[data-intensive-design-review.xlsx](https://github.com/Takenori-Kusaka/data-intensive-design-casestudy/blob/main/catalog/data-intensive-design-review.xlsx)（ケーススタディのリポジトリ）
 - 記事：[Zenn](https://zenn.dev/takenori_kusaka/articles/data-intensive-design-guide)（全体）、[Qiita](https://qiita.com/Takenori-Kusaka/items/495c91b9047023bfbcd4)（アウトボックスのポーリングの読み飛ばし）、[note](https://note.com/t_k_official/n/nfa9a66e3a6be)（管理職向け）
 
+## 改訂
+
+- 2026-12-27：書籍に近かった 30 枚の例・数字・表・ノートを、宅配注文サービスの架空の例と、公開済みの実測に置き換えた。スライドの番号と枚数は変えていない
+
 ## 何の資料か
 
 マイクロサービスと共通基盤（データ・ETL・ログ・認証・AI・分析・セキュリティ）から成る大規模クラウドサービスの全体像を、データ指向の考え方で、柔軟性・拡張性・置換性・更新性を保って設計する。そのための**判断の材料**と、**設計レビューで問う観点**をまとめた。
@@ -81,12 +85,13 @@
 3. 書き手とは別の 12 担当が、3 つの観点（標準と論文／製品と事後報告／書籍と機関）で一次資料と照合した（指摘 188 件）
 4. 指摘は、反映の担当が一次資料で確かめてから直し、全件を記録した
 5. 公開の後、ケーススタディの実測（4 題材、各 2 回）の「ガイドの記述との照合」152 行を、1 行ずつスライドと突き合わせ、注記と本文に反映した（[research/reviews/reflect-casestudy.md](research/reviews/reflect-casestudy.md)）
+6. 書籍と読み比べ、例・数字・表の組み方が近い箇所を、宅配注文サービスの例と自分の実測に置き換えた（2026-12-27。[research/reviews/rework-2026-12-27.md](research/reviews/rework-2026-12-27.md)）
 
 詳しくは [research/reviews/factcheck-2026-11-18.md](research/reviews/factcheck-2026-11-18.md)。
 
 ## 参考書籍
 
-書名・章・節・ページと短い要約だけを引いた。本文と図は転載していない。書籍の PDF と、章ごとの対応表はこのリポジトリに含めていない。
+書名・章・節・ページと短い要約だけを引いた。本文と図は転載していない。考え方や分類を借りた図と表はあり、その箇所の根拠の行に、書名・章・節・ページを書いた。書籍の PDF と、章ごとの対応表はこのリポジトリに含めていない。
 
 - 『データ指向アプリケーションデザイン 第2版』オライリー・ジャパン、ISBN 978-4-8144-0180-2
 - 『ソフトウェアアーキテクチャ・ハードパーツ』オライリー・ジャパン、ISBN 978-4-8144-0006-5
@@ -112,7 +117,7 @@ python ../tools/prepublish_check.py          # 公開前の検査
 
 ## ライセンス
 
-文章・スライドは CC BY 4.0（[LICENSE-CONTENT.md](LICENSE-CONTENT.md)）、コードは MIT（[LICENSE](LICENSE)）。引用・要約している論文、記事、製品資料、事後報告、書籍の権利は、それぞれの著者と発行元にある。
+文章・スライドは CC BY 4.0（[LICENSE-CONTENT.md](LICENSE-CONTENT.md)）、コードは MIT（[LICENSE](LICENSE)）。本・論文・記事・製品資料からの引用部分は、CC BY 4.0 の対象に含まない。引用・要約している論文、記事、製品資料、事後報告、書籍の権利は、それぞれの著者と発行元にある。
 
 ## 生成 AI の利用
 
